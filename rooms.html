@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stays | Wonders of Lanka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-black">
+    <div id="canvas-container"></div>
+
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-100 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between px-6 py-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-semibold whitespace-nowrap tracking-tight">Wonders of
+                    Lanka</span>
+            </a>
+            <button id="mobile-menu-btn" type="button"
+                class="inline-flex md:hidden items-center justify-center p-2 text-gray-500 rounded-lg hover:bg-gray-100">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul
+                    class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg md:flex-row md:space-x-8 md:mt-0 md:border-0">
+                    <li><a href="index.html"
+                            class="block py-2 px-3 text-gray-600 hover:text-black transition-colors">Home</a></li>
+                    <li><a href="rooms.html"
+                            class="block py-2 px-3 text-white bg-black rounded md:bg-transparent md:text-black md:p-0 font-bold">Stays</a>
+                    </li>
+                    <li><a href="vehicles.html"
+                            class="block py-2 px-3 text-gray-600 hover:text-black transition-colors">Vehicles</a></li>
+                    <li><a href="contact.html"
+                            class="block py-2 px-3 text-gray-600 hover:text-black transition-colors">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-4 border-b border-gray-100">
+            <ul class="space-y-4 font-medium">
+                <li><a href="index.html" class="block text-gray-600">Home</a></li>
+                <li><a href="rooms.html" class="block text-black">Stays</a></li>
+                <li><a href="vehicles.html" class="block text-gray-600">Vehicles</a></li>
+                <li><a href="contact.html" class="block text-gray-600">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-12 container mx-auto px-6">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Find Your Sanctuary</h1>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-4 mb-12 fade-in">
+            <button
+                class="filter-btn active px-6 py-2 rounded-full border border-black bg-black text-white hover:bg-gray-800 transition-colors"
+                data-filter="all">All</button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-black hover:text-black transition-colors"
+                data-filter="beach">Beach Side</button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-black hover:text-black transition-colors"
+                data-filter="mountain">Mountain View</button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-gray-600 hover:border-black hover:text-black transition-colors"
+                data-filter="city">City Luxury</button>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="rooms-grid">
+            <!-- Room 1 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover-scale fade-in" data-category="beach">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="assets/images/room.png" alt="Beach Villa" class="w-full h-full object-cover">
+                    <span
+                        class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Beach
+                        Side</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold">Azure Beach Villa</h3>
+                        <span class="text-lg font-semibold">$250<span
+                                class="text-sm text-gray-500 font-normal">/night</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">Experience the calming sound of the waves in this modern villa
+                        located directly on the golden sands of Mirissa.</p>
+                    <button class="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors">Book
+                        Now</button>
+                </div>
+            </div>
+
+            <!-- Room 2 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover-scale fade-in" data-category="mountain">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="assets/images/room.png" alt="Mountain Cabin"
+                        class="w-full h-full object-cover grayscale brightness-90">
+                    <span
+                        class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Mountain</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold">Ella Highland Resort</h3>
+                        <span class="text-lg font-semibold">$180<span
+                                class="text-sm text-gray-500 font-normal">/night</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">Nestled in the misty hills of Ella, offering breathtaking
+                        views of the famous Nine Arch Bridge.</p>
+                    <button class="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors">Book
+                        Now</button>
+                </div>
+            </div>
+
+            <!-- Room 3 -->
+            <div class="glass-card rounded-2xl overflow-hidden hover-scale fade-in" data-category="city">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="assets/images/room.png" alt="City Hotel" class="w-full h-full object-cover sepia-[.20]">
+                    <span
+                        class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">City</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold">Colombo Skyline Suite</h3>
+                        <span class="text-lg font-semibold">$320<span
+                                class="text-sm text-gray-500 font-normal">/night</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">Luxury living in the heart of Colombo with panoramic views of
+                        the city skyline and Lotus Tower.</p>
+                    <button class="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors">Book
+                        Now</button>
+                </div>
+            </div>
+
+            <!-- More Items (Duplicates for demo) -->
+            <div class="glass-card rounded-2xl overflow-hidden hover-scale fade-in" data-category="beach">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="assets/images/room.png" alt="Private Cabana" class="w-full h-full object-cover">
+                    <span
+                        class="absolute top-4 right-4 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Beach
+                        Side</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold">Private Cabana</h3>
+                        <span class="text-lg font-semibold">$150<span
+                                class="text-sm text-gray-500 font-normal">/night</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">A secluded getaway perfect for couples, located on a private
+                        stretch of beach in Tangalle.</p>
+                    <button class="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800 transition-colors">Book
+                        Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/three-bg.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple Filter Logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update styles
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-black', 'text-white', 'border-black');
+                    b.classList.add('text-gray-600', 'border-gray-200');
+                });
+                btn.classList.add('bg-black', 'text-white', 'border-black');
+                btn.classList.remove('text-gray-600', 'border-gray-200');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('#rooms-grid > div').forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        gsap.fromTo(card, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 });
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
